@@ -1,8 +1,49 @@
-# Code Sample — Predicting At-Risk Primary Students in Bangladesh
+# Predicting At-Risk Primary Students in Sylhet, Bangladesh — Code
 
-**Project:** Promotional Research Grant 2025-26  
-**Author:** F. R. Rakib, Shahjalal University of Science and Technology  
-**Published dataset:** https://doi.org/10.5281/zenodo.21761209
+Code for the paper:
+
+> **Predicting At-Risk Primary Students in Sylhet, Bangladesh: Grading Artifacts, Half-Yearly Signals, and the Class 3 Failure Breakpoint**
+> Fazle Rabbi Rakib, Mahfuzur Rahman Emon, Md. Mehedi Hasan
+> *SUST Journal of Science and Technology*, Vol. 35, No. 2 (2025; published 8 Nov 2026)
+> DOI: [10.63512/sustjst.2025.2005](https://doi.org/10.63512/sustjst.2025.2005) ·
+> [Article page](https://journals.sust.edu/index.php/sustjst/article/view/166) ·
+> [PDF](https://journals.sust.edu/index.php/sustjst/article/view/166/83) · CC BY 4.0
+
+**Dataset (de-identified):** https://doi.org/10.5281/zenodo.21761209
+**Funding:** Promotional Research Grant 2025-26, Shahjalal University of Science and Technology
+
+**Keywords:** at-risk prediction, conjunctive grading, early warning systems, machine learning,
+primary education, curriculum transition
+
+---
+
+## The paper in brief
+
+The study covers 4,632 students in Classes 1–5 at nine Sylhet schools of different types
+(government, institutional, private, Islamic, girls-only, university-affiliated). Main results:
+
+- **Early warning from half-yearly exams:** XGBoost trained on one year reaches 74.9% at-risk
+  recall on the next year. Within a year, Random Forest reaches 88.8% accuracy (AUC 0.928) and
+  cuts false-alarm interventions by 65% compared with the current half-yearly flagging.
+- **Grading artefact:** 38.3% of GPA = 0 records are single-subject failures under the
+  conjunctive grading rule. Mathematics is the failed subject in 55.5% of them.
+- **Class 3 breakpoint:** Class 3 Mathematics failure rises from 8.5% to 28.8% across school
+  types, which points to the national curriculum transition rather than individual schools.
+
+## Citation
+
+```bibtex
+@article{rakib2026atrisk,
+  title   = {Predicting At-Risk Primary Students in Sylhet, Bangladesh: Grading Artifacts, Half-Yearly Signals, and the Class 3 Failure Breakpoint},
+  author  = {Rakib, Fazle Rabbi and Emon, Mahfuzur Rahman and Hasan, Md. Mehedi},
+  journal = {SUST Journal of Science and Technology},
+  volume  = {35},
+  number  = {2},
+  year    = {2026},
+  doi     = {10.63512/sustjst.2025.2005},
+  url     = {https://journals.sust.edu/index.php/sustjst/article/view/166}
+}
+```
 
 ---
 
@@ -15,7 +56,7 @@ ML/XAI design under evolving research questions, and ethics-aware anonymisation 
 required careful edge-case reasoning.
 
 The scripts are production-grade in the sense that they ran against real school data
-and produced the numbers reported in the submitted paper.  They were not written in
+and produced the numbers reported in the paper.  They were not written in
 one pass: each reflects decisions, corrections, and refinements that emerged from
 dialogue between the researcher's domain knowledge and AI-assisted implementation.
 
@@ -76,6 +117,7 @@ What required iteration here:
 ```
 .
 ├── README.md
+├── CITATION.cff         # citation metadata (GitHub "Cite this repository")
 ├── requirements.txt
 ├── data/README.md        # where to get the data and the expected layout (no data committed)
 └── scripts/

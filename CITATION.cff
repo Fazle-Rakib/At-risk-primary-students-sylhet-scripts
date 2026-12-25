@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Predicting At-Risk Primary Students in Sylhet, Bangladesh — Code"
+authors:
+  - family-names: Rakib
+    given-names: Fazle Rabbi
+    affiliation: "Institute of Information and Communication Technology, Shahjalal University of Science and Technology"
+  - family-names: Emon
+    given-names: Mahfuzur Rahman
+    affiliation: "Institute of Information and Communication Technology, Shahjalal University of Science and Technology"
+  - family-names: Hasan
+    given-names: Md. Mehedi
+    affiliation: "Department of Computer Science & Engineering, Shahjalal University of Science and Technology"
+repository-code: "https://github.com/Fazle-Rakib/-At-risk-primary-students-sylhet-scripts"
+preferred-citation:
+  type: article
+  title: "Predicting At-Risk Primary Students in Sylhet, Bangladesh: Grading Artifacts, Half-Yearly Signals, and the Class 3 Failure Breakpoint"
+  authors:
+    - family-names: Rakib
+      given-names: Fazle Rabbi
+    - family-names: Emon
+      given-names: Mahfuzur Rahman
+    - family-names: Hasan
+      given-names: Md. Mehedi
+  journal: "SUST Journal of Science and Technology"
+  volume: 35
+  issue: 2
+  year: 2026
+  doi: "10.63512/sustjst.2025.2005"
+  url: "https://journals.sust.edu/index.php/sustjst/article/view/166"
