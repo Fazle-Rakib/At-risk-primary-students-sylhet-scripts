@@ -49,16 +49,14 @@ The study covers 4,632 students in Classes 1–5 at nine Sylhet schools of diffe
 
 ## About this sample
 
-These three scripts were developed through iterative human-AI collaboration across
-47 working sessions.  Each script captures a different stage of the research pipeline
-and a different kind of collaborative challenge — domain-driven data engineering,
-ML/XAI design under evolving research questions, and ethics-aware anonymisation that
-required careful edge-case reasoning.
+These three scripts cover the main stages of the research pipeline: domain-driven data
+engineering, ML/XAI modelling under evolving research questions, and ethics-aware
+anonymisation that required careful edge-case reasoning.
 
 The scripts are production-grade in the sense that they ran against real school data
 and produced the numbers reported in the paper.  They were not written in
-one pass: each reflects decisions, corrections, and refinements that emerged from
-dialogue between the researcher's domain knowledge and AI-assisted implementation.
+one pass: each reflects decisions, corrections, and refinements made as the analysis
+and the paper developed.
 
 ---
 
@@ -75,8 +73,8 @@ What required iteration here:
 - Multi-school merge keys: OHS lacked a `year` column; SGPHS had Day/Morning shifts
   encoded inconsistently across files; each required a bespoke normalisation rule
 - Feature engineering: `Academic_Velocity`, `Merit_Shift`, `Subject_Disparity` were
-  defined in collaboration — the researcher specified the research construct, the AI
-  proposed the operationalisation, and both were revised against EDA outputs
+  defined from the research constructs and their operationalisations revised against
+  EDA outputs
 
 ### `run_module_a.py` — Machine learning + XAI
 Trains and evaluates Logistic Regression, Random Forest, and XGBoost for at-risk
@@ -84,29 +82,28 @@ prediction.  Implements three validation strategies: 5-fold stratified CV, tempo
 hold-out (train 2024 → test 2025), and leave-one-school-out (LOSO) CV.
 
 What required iteration here:
-- The CV strategy evolved: the researcher identified that standard k-fold leaks
+- The CV strategy evolved: standard k-fold was found to leak
   school-identity signal; GroupKFold by school section was added after the first run
 - Threshold tuning (0.56 for RF) emerged from examining the precision–recall trade-off
-  together — the researcher decided that recall (catching at-risk students) mattered
-  more than precision for the intervention use-case
-- SHAP was added in a later session after the reviewer asked for interpretability
+  — recall (catching at-risk students) was prioritised over precision for the intervention use-case
+- SHAP was added after a reviewer asked for interpretability
   evidence; the TreeExplainer summary plot and beeswarm layout were refined
   iteratively against the paper's figure requirements
 - XGBoost's `scale_pos_weight` direction (majority ÷ minority, not the reverse) was
-  caught and corrected through collaborative code review
+  caught and corrected during code review
 
 ### `run_deidentification.py` — Privacy-preserving anonymisation
 Replaces student names and roll numbers with deterministic SHA-256 IDs
 (`STU_` + 10-char hex) across 12 CSV files for public Zenodo release.
 
 What required iteration here:
-- The initial implementation hashed `Roll_No` as-is; a later session discovered that
+- The initial implementation hashed `Roll_No` as-is; it was later found that
   processed files stored roll numbers as floats ("1.0") while raw files stored them
   as integers ("1"), producing different hashes for the same student.  A `_norm_roll`
   normalisation step was added after this was caught by cross-file ID mismatch checks
 - OHS raw files had no `year` column, so a secondary position-based lookup was built
-  to resolve IDs from the processed-file mapping — this was an edge case the
-  researcher surfaced from domain knowledge ("OHS only published one year at a time")
+  to resolve IDs from the processed-file mapping — an edge case that follows from
+  how OHS publishes results (one year at a time)
 - The private mapping table (`data/id_mapping/`) is git-ignored; the script enforces
   this separation explicitly rather than relying on the caller to remember it
 
