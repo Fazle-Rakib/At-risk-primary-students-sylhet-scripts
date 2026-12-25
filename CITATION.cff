@@ -11,7 +11,7 @@ authors:
   - family-names: Hasan
     given-names: Md. Mehedi
     affiliation: "Department of Computer Science & Engineering, Shahjalal University of Science and Technology"
-repository-code: "https://github.com/Fazle-Rakib/-At-risk-primary-students-sylhet-scripts"
+repository-code: "https://github.com/Fazle-Rakib/At-risk-primary-students-sylhet-scripts"
 preferred-citation:
   type: article
   title: "Predicting At-Risk Primary Students in Sylhet, Bangladesh: Grading Artifacts, Half-Yearly Signals, and the Class 3 Failure Breakpoint"
